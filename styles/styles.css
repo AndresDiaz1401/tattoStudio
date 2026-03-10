@@ -1,0 +1,1295 @@
+:root {
+    /* Definicion de fuentes */
+    --fuenteEncabezado: "Courgette", cursive;
+    --fuenteNavEncabezado: "Open Sans", sans-serif;
+    --fuenteTituloEncabezado: "Libre Baskerville", serif;
+
+    /* Definicion de colores */
+    --Primario: #d99d3f;
+    --Subtitulos: #434345;
+    --textoGris: #9b9b9b;
+    --fuente: white;
+}
+
+/* Reiniciamos los valores de la pagina */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* NAVEGACION */
+
+/* Ajustar la navegacion para que quede uno al lado del otro y separacion entre cada navegacion  */
+.contenedorNavegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 04;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-top: 30px;
+    margin-left: 80px;
+    margin-right: 80px;
+}
+
+.navegacion {
+    list-style: none;
+    display: flex;
+    gap: 60px;
+}
+
+/* Estilos a los links */
+.navegacion a {
+    text-decoration: none;
+    font-family: var(--fuenteNavEncabezado);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fuente);
+    padding: 0 0 5px;
+    display: inline-block;
+    position: relative;
+}
+
+/* Pasar el cursor sobre los links aparezca la linea amarilla */
+.navegacion a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--Primario);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-in-out;
+}
+
+.navegacion a:hover::after {
+    color: var(--Primario);
+    transform: scaleX(1);
+}
+
+.navegacion a.activo::after {
+    transform: scaleX(1);
+}
+
+/* Estilo en el titulo de la navegacion */
+.contenedorNavegacion h1 {
+    color: var(--Primario);
+    font-size: 25px;
+    line-height: 40px;
+    font-weight: 400;
+    font-family: var(--fuenteEncabezado);
+    letter-spacing: -0.065em;
+}
+
+/* SLIDER DE IMAGENES */
+.sliderImagenes {
+
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.slider {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    height: 100vh;
+    animation: slider 12s linear infinite;
+}
+
+/* lista de imagenes */
+
+.slider li {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+
+}
+
+.slider img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    image-rendering: auto;
+}
+
+
+.slider li,
+.slider img {
+    padding: 0;
+    margin: 0;
+    display: block;
+}
+
+/* Las imagenes que cubran tambien el encabezado */
+.encabezado {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    background: transparent;
+
+}
+
+/* Acomodar el texto dentro de la imagen */
+.contenidoSlider {
+    position: absolute;
+    bottom: 30%;
+    left: 6%;
+    z-index: 2;
+    text-align: left;
+    max-width: 500px;
+    opacity: 0;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Para que el contenido aparezca con su respectiva imagen */
+.hombre {
+    animation: aparecer 12s infinite;
+    animation-delay: 0s;
+    animation-fill-mode: both;
+}
+
+.mujer {
+    animation: aparecer 12s infinite;
+    animation-delay: 6s;
+    animation-fill-mode: both;
+}
+
+/* ANIMACIONES DE LOS SLIDERS */
+/* Animacion en vertical del contenido de las imagenes */
+@keyframes aparecer {
+
+    0%,
+    10% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    15%,
+    40% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    45%,
+    100% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+}
+
+/* Animacion en vertical de las imagenes */
+@keyframes slider {
+
+    0%,
+    45% {
+        transform: translateY(0);
+    }
+
+    50%,
+    95% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Estilos del titulo del contenido de las imagenes */
+
+
+/* Titulo */
+.contenidoSlider h2 {
+    font-family: var(--fuenteTituloEncabezado);
+    font-size: 33px;
+    color: var(--Primario);
+    margin-bottom: 10px;
+    letter-spacing: -0.025rem;
+    line-height: 1.2;
+    font-weight: lighter;
+    text-align: justify;
+
+}
+
+/* Parrafo */
+.contenidoSlider p {
+    font-family: var(--fuenteTituloEncabezado);
+    font-size: 45px;
+    color: var(--fuente);
+    margin-bottom: 20px;
+    letter-spacing: -0.025rem;
+    line-height: 1.2;
+    font-weight: 700;
+    text-align: justify;
+}
+
+/* Boton */
+
+.contenidoSlider,
+.ourWorks,
+button {
+    margin-top: 20px;
+    padding: 13px 33px;
+    background-color: transparent;
+    border-color: var(--Primario);
+    font-weight: 700;
+    border-width: 1px;
+    letter-spacing: 0.06em;
+    color: var(--fuente);
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: 0.3s ease-out;
+    font-size: 14px;
+    border-radius: 6px;
+
+}
+
+.contenidoSlider button:hover {
+    background-color: var(--Primario);
+}
+
+/* Alinear texti con boton */
+.contenidoSlider {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* ABOUT US */
+
+/* Lo ponemos en 2 columnas y 3 filas */
+.aboutUs {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-template-rows: 70px 60px repeat(2, 1fr);
+    padding: 5%;
+    background-color: #f2f3f8;
+}
+
+/* Estilos del titulo */
+.aboutUs,
+.ourWorks,
+.whatWeDo,
+h1 {
+    font-family: var(--fuenteTituloEncabezado);
+    font-size: 45px;
+    color: var(--Subtitulos);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.aboutUs h1 {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+    text-align: center;
+}
+
+/* Estilos subtitulo */
+.aboutUs h2 {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    margin-top: 12px;
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    font-family: var(--fuenteTituloEncabezado);
+    font-size: 25px;
+    color: var(--Subtitulos);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+/* Estilos parrafo */
+.parrafo {
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    font-family: "Open Sans", sans-serif;
+    font-size: 15px;
+    color: var(--textoGris);
+    letter-spacing: -0.01em;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.aboutUs p {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+    margin-top: 12px;
+    display: block;
+    text-align: justify;
+
+}
+
+/* Estilo de los numeros */
+
+/*Ubicarlo donde quiero  */
+.contenedorNumeros {
+    grid-column: 1/2;
+    grid-row: 4/5;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    display: flex;
+    justify-content: space-around;
+    flex-direction: row;
+    align-items: center;
+    text-align: center;
+}
+
+/* Estilo del numero */
+.numero {
+    font-size: 46px;
+    line-height: 1;
+    font-family: var(--fuenteTituloEncabezado);
+    font-weight: 700;
+    color: var(--Primario);
+
+}
+
+/* Estilo de la descripcion */
+.descripcionNumero {
+    margin-top: 5px;
+    font-size: 17px;
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    font-family: "Open Sans", sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--textoGris);
+}
+
+/* Estilo imagen */
+.aboutUs img {
+    grid-column: 2 / 3;
+    grid-row: 2 / 5;
+    width: 80%;
+    height: 80%;
+    margin-left: 40px;
+    object-position: center;
+    place-self: center;
+    border: 10px solid var(--Subtitulos);
+
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* OUR WORKS */
+.ourWorks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 150px 1fr;
+    padding: 0.5%;
+}
+
+.ourWorks h1 {
+    grid-column: 1/2;
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* esto lo hice para la linea */
+.parrafoConLinea {
+    grid-column: 2/4;
+    grid-row: 1/2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 40px;
+}
+
+.linea {
+    width: 40px;
+    height: 2px;
+    background-color: #D2963A;
+}
+
+/* Esilos parrfo */
+.ourWorks p {
+
+    justify-content: center;
+    text-align: justify;
+    align-items: center;
+    font-weight: 400;
+    font-size: 15px;
+}
+
+/* Estilos boton */
+.ourWorks button {
+    grid-column: 4/5;
+    padding: 13px 33px;
+    color: var(--Primario);
+    height: 40%;
+    width: 55%;
+    justify-self: center;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    margin-top: 40px;
+    border-width: 1px;
+
+}
+
+.ourWorks button:hover {
+    background-color: var(--Primario);
+    color: var(--fuente);
+}
+
+/* Imagenes */
+.contenedorImagenesWork {
+    grid-row: 2/3;
+    grid-column: 1/5;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Disposicion y tamaño general de las imagenes */
+.workImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    cursor: pointer;
+    transition: 350ms;
+}
+
+.workImg:hover {
+    transform: scale(1.1);
+}
+
+/* Ubicacion de la primera imagen */
+.workImagen1 {
+    grid-column: 1/2;
+    grid-row: 2/3;
+}
+
+.workImagen2 {
+    grid-column: 2/3;
+    grid-row: 2/3;
+}
+
+.workImagen3 {
+    grid-column: 3/4;
+    grid-row: 2/3;
+}
+
+.workImagen4 {
+    grid-column: 4/5;
+    grid-row: 2/3;
+}
+
+/* WHAT WE DO */
+
+.whatWeDo {
+    margin-top: 60px;
+    height: auto;
+
+}
+
+.whatWeDo h1,
+p {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.whatWeDo h1 {
+    margin-bottom: 20px;
+}
+
+.whatWeDo p {
+
+    width: 700px;
+    margin: 0 auto;
+
+}
+
+/* Definir las columnas de los logos */
+.contenedorlogos {
+    display: grid;
+    grid-template-columns: repeat(4, 300px);
+    gap: 20px;
+
+}
+
+/* Estilos del titulo */
+.tituloLogo {
+    color: var(--Subtitulos);
+    transition: 0.3s all ease;
+    font-family: var(--fuenteTituloEncabezado);
+    font-weight: 700;
+    line-height: 1.2;
+    font-size: 24px;
+    margin-top: 20px;
+}
+
+.tituloLogo:hover {
+    color: var(--Primario);
+    cursor: pointer;
+}
+
+/* Estilos del parrafo */
+.parrafoLogo {
+    padding: 20px;
+    display: block;
+
+    max-width: 100%;
+    word-wrap: break-word;
+    font-family: "Open Sans", sans-serif;
+    font-size: 15px;
+    color: var(--textoGris);
+    font-weight: 400;
+}
+
+/* Estilo del texto readMore */
+.readMore {
+    color: var(--Primario);
+    margin-top: 12px;
+    transition: 0.3s all ease;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.readMore:hover {
+    color: var(--Subtitulos);
+}
+
+/* Logo con borde */
+.logo {
+    border: 1px solid var(--textoGris);
+    height: 200px;
+    margin: 0 auto;
+}
+
+
+.logo {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+}
+
+/* Centrar los elementos dentro de la columna */
+.logo1,
+.logo2,
+.logo3,
+.logo4 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+}
+
+.logo1 {
+    grid-column: 1/2;
+}
+
+.logo2 {
+    grid-column: 2/3;
+}
+
+.logo3 {
+    grid-column: 3/4;
+}
+
+.logo4 {
+    grid-column: 4/5;
+}
+
+/* Ajustar el logo en el centro */
+.logo1 .logo,
+.logo2 .logo,
+.logo3 .logo,
+.logo4 .logo {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+/* Logos del mismo tamaño */
+.logo1 .logo svg,
+.logo2 .logo svg,
+.logo3 .logo svg {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+}
+
+/* OUR ARTISTS */
+/* Centrar todos los elementos de la clase ourArtits */
+.ourArtists {
+    background-image: url(../FotosTattoStudio/texturaFondo.jpg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;
+    flex-direction: column;
+    margin-top: 100px;
+}
+
+.ourArtists h1 {
+    margin-top: 100px;
+    color: #fff;
+    line-height: 1.2;
+    font-size: 45px;
+    letter-spacing: -0.01em;
+    font-family: var(--fuenteTituloEncabezado);
+    font-weight: 700;
+}
+
+.ourArtists p {
+    text-align: center;
+    margin-top: 30px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--textoGris);
+    width: 600px;
+    position: relative;
+}
+
+.contenedorArtistas {
+    display: grid;
+    grid-template-columns: repeat(3, 450px);
+    margin-top: 60px;
+    margin-left: 20%;
+    margin-right: 20%;
+    padding-bottom: 150px;
+
+}
+
+.contenedorArtistas img {
+    max-width: 85%;
+    height: 400px;
+    vertical-align: middle;
+    overflow-clip-margin: content-box;
+    overflow: clip;
+
+}
+
+
+.artista1 img,
+.artista2 img,
+.artista3 img {
+    width: 300px;
+    height: 400px;
+}
+
+.artista1 {
+    grid-column: 1/2;
+    position: relative;
+    width: 100%;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.artista2 {
+    grid-column: 2/3;
+    position: relative;
+    width: 100%;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.artista3 {
+    grid-column: 3/4;
+    position: relative;
+    width: 100%;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contenedorInformacionArtista {
+    position: absolute;
+    bottom: 70px;
+    left: 42%;
+    background-color: white;
+    padding: 20px;
+    width: 40%;
+    height: 120px;
+    transform: translateY(60%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: justify;
+}
+
+.lineaArtista {
+    width: 80px;
+    height: 2px;
+    background-color: var(--Primario);
+    margin-top: 10px;
+}
+
+.contenedorInformacionArtista p {
+    margin-top: 5px;
+    color: var(--textoGris);
+    font-family: "Open Sans", sans-serif;
+    transform: translateX(-41%);
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.nombreArtista {
+    color: var(--Subtitulos);
+    transition: 0.3s all ease;
+    line-height: 1.2;
+    font-size: 24px;
+    font-family: var(--fuenteTituloEncabezado);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nombreArtista:hover {
+
+    color: var(--Primario);
+}
+
+/* Ocultar los logos */
+.contenedorRedesSociales {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Aparecer logos al pasar el cursor */
+.contenedorInformacionArtista:hover .contenedorRedesSociales {
+    opacity: 1;
+}
+
+/* Cmbiar el color de los logos al pasar el cursor */
+.logoRedSocial.facebook svg path {
+    transition: fill 0.3s ease;
+}
+
+.logoRedSocial.facebook:hover svg path {
+    fill: var(--Primario);
+
+}
+
+.logoRedSocial.twitter svg path {
+    transition: fill 0.3s ease;
+}
+
+.logoRedSocial.twitter:hover svg path {
+    fill: var(--Primario);
+
+}
+
+.logoRedSocial.whatsapp svg path {
+    transition: fill 0.3s ease;
+}
+
+.logoRedSocial.whatsapp:hover svg path {
+    fill: var(--Primario);
+
+}
+
+/* Centrar todos los elementos del testimonio */
+.testimonios {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+
+.sliderTestimonio {
+    display: flex;
+    justify-content: center;
+}
+
+/* Editar la imagen */
+.imagenTestimonio {
+    height: 130px;
+    width: 130px;
+    border-radius: 50%;
+    margin-top: 40px;
+}
+
+/* Titulo testimonio */
+.testimonios h1 {
+    margin-top: 50px;
+}
+
+.testimonios p {
+    margin-top: 20px;
+    line-height: 26px;
+    color: var(--Subtitulos);
+    font-family: "Opens Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    width: 500px;
+}
+
+.testimonios h2 {
+    margin-top: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    font-style: normal;
+    font-family: var(--fuenteTituloEncabezado);
+    line-height: 26px;
+    color: var(--Subtitulos);
+}
+
+/* Testimonios */
+.testimonio {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: transform 0.35s ease-out;
+}
+
+.flecha {
+
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.flecha:hover {
+    color: var(--Primario);
+}
+
+.contenedorTestimonio {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.testimonio.activo {
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 1;
+    position: relative;
+}
+
+/* Animacion de la transicion */
+.testimonio.animacionIzquierda {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+.testimonio.animacionDerecha {
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+/* Quitar el borde del boton */
+.flecha {
+    border: none;
+}
+
+/* Separar las flechas del contenido */
+.izquierda {
+    margin-right: 50px;
+}
+
+.derecha {
+    margin-left: 50px;
+}
+
+/* CONTACT US */
+
+.contactUs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 80px;
+    background-color: #f2f3f8;
+}
+
+.contactUs img {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    grid-column: 1/2;
+    height: 100%;
+}
+
+.contenedorFormulario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.contactUs h1 {
+    margin-top: 100px;
+}
+
+.contactUs p {
+    margin-top: 20px;
+    line-height: 26px;
+    color: var(--textoGris);
+    font-family: "Opens Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* Diseño del formulario */
+
+/* Quitar la margen del fieldset */
+.formulario fieldset {
+    border: none;
+    padding: 20px;
+}
+
+.input-text {
+    display: block;
+    width: 100%;
+    line-height: 11px;
+    border: none;
+    border-bottom: 1px solid #cbcbcb;
+    background-color: transparent;
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 5px;
+    padding-top: 5px;
+    min-height: 45px;
+    font-size: 15px;
+    font-family: var(--fuenteNavEncabezado);
+    width: 500px;
+}
+
+textarea.input-text {
+    margin-top: 20px;
+    resize: none;
+    height: 100px;
+}
+
+.input-text:focus {
+    border: none;
+
+    border-bottom: 1px solid #cbcbcb;
+    outline: none;
+}
+
+/* Desvanecer el placeholder al agregar un texto */
+.input-text::placeholder {
+    color: #aaa;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.input-text:focus::placeholder,
+.input-text:not(:placeholder-shown)::placeholder {
+    opacity: 0;
+}
+
+/* Diseño del boton */
+.formulario button {
+    margin-top: 40px;
+    color: var(--Primario);
+    padding: 13px 33px;
+    font-size: 14px;
+    transition: 0.3s ease-out;
+    font-weight: 700;
+    border-width: 1px;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+}
+
+.formulario button:hover {
+    background-color: var(--Primario);
+    color: #fff;
+}
+
+/* FOOTER */
+footer {
+    display: grid;
+    grid-template-columns: 300px 1fr 200px 200px;
+    grid-template-rows: 1fr 100px;
+    background-color: #2d2d31;
+    padding-top: 5%;
+    gap: 40px;
+}
+
+/* About us footer */
+.footerAboutUs {
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    padding-left: 50px;
+}
+
+footer h2 {
+    color: #fff;
+    line-height: 1.2;
+    font-size: 24px;
+    text-align: left;
+    font-family: var(--fuenteTituloEncabezado);
+    font-weight: 700;
+}
+
+footer p {
+    margin-top: 15px;
+    letter-spacing: -0.03em;
+    text-align: left;
+    font-family: "Open Sans", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--textoGris);
+}
+
+.contenedorAboutUsFooter .logo {
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    outline: none;
+    border: none;
+    flex-direction: row;
+}
+
+.contenedorAboutUsFooter p {
+    display: flex;
+    align-items: left;
+    margin-left: 20px;
+    margin-top: -2px;
+    color: var(--fuente);
+    font-family: "Open Sans", sans-serif;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.contenedorAboutUsFooter p:hover {
+    color: var(--Primario);
+}
+
+.footerGallery {
+    grid-column: 2/3;
+    padding-left: 10px;
+    padding-right: 10px;
+
+}
+
+.contenedorGallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 180px);
+    height: 90%;
+    margin-top: 10px;
+    gap: 5px;
+}
+
+.contenedorGallery img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    margin: auto;
+}
+
+.gallery:hover img {
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+}
+
+.gallery:hover svg {
+    opacity: 1;
+}
+
+.gallery {
+    position: relative;
+    display: inline-block;
+}
+
+.gallery svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+
+.img1 {
+    grid-column: 1/2;
+    grid-row: 1/2;
+}
+
+.img2 {
+    grid-column: 2/3;
+    grid-row: 1/2;
+}
+
+.img3 {
+    grid-column: 3/4;
+    grid-row: 1/2;
+}
+
+.img4 {
+    grid-column: 1/2;
+    grid-row: 2/3;
+}
+
+.img5 {
+    grid-column: 2/3;
+    grid-row: 2/3;
+}
+
+.img5 {
+    grid-column: 3/4;
+    grid-row: 2/3;
+}
+
+.contenedorHorarios {
+    display: grid;
+    grid-template-columns: repeat(2, 100px);
+}
+
+.openingHours,
+.usefulLinks,
+h2 {
+    margin-bottom: 5px;
+}
+
+.dias p {
+    display: block;
+    text-align: justify;
+    float: left;
+    padding-right: 12px;
+    min-width: 100px;
+    font-weight: 300;
+    font-family: "Open Sans", sans-serif;
+    margin-top: 0;
+    line-height: 2.5;
+}
+
+.horas p {
+    color: var(--fuente);
+    font-weight: 300;
+    font-size: 14px;
+    font-family: "Open Sans", sans-serif;
+    min-width: 100px;
+    display: block;
+    text-align: justify;
+    float: left;
+    margin-top: 0;
+    line-height: 2.68;
+}
+
+.contenedorUsefullLinks {
+    display: grid;
+    grid-template-columns: 50px 100px;
+    padding-right: 50px;
+}
+
+.contenedorLinks {
+    grid-column: 2/3;
+}
+
+.contenedorLinks p {
+    display: block;
+    text-align: justify;
+    padding-right: 12px;
+    min-width: 100px;
+    font-weight: 300;
+    font-family: "Open Sans", sans-serif;
+    margin-top: 0;
+    line-height: 3;
+}
+
+.contenedorFlechitas {
+    grid-column: 1/2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 12px;
+    gap: 22px;
+}
+
+.contenedorFlechitas {
+    margin-top: 3;
+}
+
+.flechita svg{
+    transform: translateX(0);
+    transition: transform 0.3s ease, stroke 0.3s ease;
+}
+.flechita:hover svg{
+    stroke: var(--Primario);
+    transform: translateX(10px);
+}
+
+.piePagina{
+    grid-column: 1/5;
+    grid-row: 2/3;
+    background-color: #2a2a2d;
+}
+
+.piePagina{
+    display: flex;
+    align-items: center;
+    margin-left: 50px;
+}
+
+.referencia{
+    display: flex;
+    text-align: justify;
+}
+
+
+.iconosFooter{
+    display: flex;
+    margin-left: 50%;
+}
+.piePagina svg{
+    margin-top: 20px;
+width: 20px;
+fill: white;
+margin-left: 10px;
+}
+
+.followUs{
+    margin-right: 20px;
+    color: var(--fuente);
+}
